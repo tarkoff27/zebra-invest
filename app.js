@@ -274,7 +274,7 @@ function calcCosts(params, sm, totalAUM, totalInflows, totalPerfFee) {
     }
     txnCosts[m] = totalAUM[m] * CONFIG.marketing.portfolioTurnover * CONFIG.marketing.brokerCommission / 12;
     custody[m] = totalAUM[m] * CONFIG.marketing.custodyRate / 12;
-    pmBonus[m] = totalPerfFee[m] * CONFIG.marketing.pmBonusShare;
+    pmBonus[m] = totalPerfFee[m] * (params.pmBonusShare || CONFIG.marketing.pmBonusShare);
 
     totalVariable[m] = cac[m] + txnCosts[m] + custody[m] + pmBonus[m];
     totalCosts[m] = totalFixed[m] + totalVariable[m];
@@ -622,6 +622,14 @@ function validateModel(model) {
     warnings.push({ level: 'warn', msg: '\u0414\u043e\u043b\u044f \u0438\u043d\u0432\u0435\u0441\u0442\u043e\u0440\u0430 = 0%; \u043f\u043e\u043a\u0430\u0437\u0430\u0442\u0435\u043b\u0438 \u0434\u043e\u0445\u043e\u0434\u043d\u043e\u0441\u0442\u0438 \u043d\u0435 \u0438\u043c\u0435\u044e\u0442 \u0441\u043c\u044b\u0441\u043b\u0430' });
   }
 
+  // Tranche sum check
+  if (model.valuation && model.valuation.invested > 0) {
+    var trancheSum = (model.params || {}).tranche1 + (model.params || {}).tranche2 + (model.params || {}).tranche3;
+    if (trancheSum && Math.abs(trancheSum - model.valuation.invested) > 1) {
+      warnings.push({ level: 'warn', msg: '\u0421\u0443\u043c\u043c\u0430 \u0442\u0440\u0430\u043d\u0448\u0435\u0439 (' + fmtM(trancheSum) + ') \u043d\u0435 \u0440\u0430\u0432\u043d\u0430 \u043a\u0430\u043f\u0438\u0442\u0430\u043b\u0443 \u0438\u043d\u0432\u0435\u0441\u0442\u043e\u0440\u0430 (' + fmtM(model.valuation.invested) + ')' });
+    }
+  }
+
   // VAT informational note
   warnings.push({ level: 'info', msg: '\u041d\u0414\u0421 \u0438\u0441\u043a\u043b\u044e\u0447\u0451\u043d \u0438\u0437 P&L; \u0432\u0441\u0435 \u0446\u0438\u0444\u0440\u044b \u0431\u0435\u0437 \u041d\u0414\u0421.' });
 
@@ -665,7 +673,7 @@ function recalculate(params, scenario) {
   var clusterPnL = calcClusterPnL(revResult.revenueSegments, segmentAUM, costs, totalAUM);
   var checks = calcChecks(balanceSheet, segmentAUM, cashFlow, pnl, params);
   var warnings = validateModel({
-    totalAUM: totalAUM, pnl: pnl, cashFlow: cashFlow, balanceSheet: balanceSheet, valuation: valuation
+    totalAUM: totalAUM, pnl: pnl, cashFlow: cashFlow, balanceSheet: balanceSheet, valuation: valuation, params: params
   });
 
   return {
@@ -916,11 +924,12 @@ function renderCashFlowCharts() {
 
 function renderValuation() {
   var v = MODEL.valuation;
+  var p = MODEL.params;
   var methods = [
-    { name: 'EV / AUM', amount: v.evAUM, weight: '15%' },
-    { name: 'EV / Revenue', amount: v.evRevenue, weight: '25%' },
-    { name: 'EV / EBITDA', amount: v.evEBITDA, weight: '25%' },
-    { name: 'DCF', amount: v.evDCF, weight: '35%' }
+    { name: 'EV / AUM', amount: v.evAUM, weight: (p.wAum || 15) + '%' },
+    { name: 'EV / Revenue', amount: v.evRevenue, weight: (p.wRev || 25) + '%' },
+    { name: 'EV / EBITDA', amount: v.evEBITDA, weight: (p.wEbitda || 25) + '%' },
+    { name: 'DCF', amount: v.evDCF, weight: (p.wDcf || 35) + '%' }
   ];
   var vmEl = document.getElementById('val-methods');
   if (vmEl) {
@@ -1077,6 +1086,7 @@ function readAllInputs() {
     socialContribRate: pv('p-social', d.socialContribRate),
     avgSalary: pv('p-salary', 250000),
     rentPerSqm: pv('p-rent', 2500),
+    pmBonusShare: pv('p-pm-bonus', 30) / 100,
     riskFreeRate: pv('p-rf', d.riskFreeRate),
     erp: pv('p-erp', d.erp),
     crp: pv('p-crp', d.crp),
@@ -1092,15 +1102,15 @@ function readAllInputs() {
         structuringFee: 0, committedCapital: 0, productType: 'open' },
       { launch: pv('p-zpif-launch', 1), baseInflow: 0, inflowGrowth: 0,
         expectedReturn: pv('p-zpif-return', 10), redemptionRate: pv('p-zpif-redeem', 5), mgmtFee: pv('p-zpif-mgmt', 1.5),
-        perfFee: pv('p-zpif-perf', 20), hurdleRate: 8, subscriptionFee: pv('p-zpif-sub', 1), redemptionFee: 0.5,
+        perfFee: pv('p-zpif-perf', 20), hurdleRate: pv('p-zpif-hurdle', 8), subscriptionFee: pv('p-zpif-sub', 1), redemptionFee: 0.5,
         structuringFee: pv('p-zpif-struct', 2), committedCapital: pv('p-zpif-cc', 2000), productType: 'closed' },
       { launch: pv('p-ned-launch', 6), baseInflow: 0, inflowGrowth: 0,
-        expectedReturn: pv('p-ned-return', 8), redemptionRate: 2, mgmtFee: pv('p-ned-mgmt', 1),
-        perfFee: pv('p-ned-perf', 20), hurdleRate: 7, subscriptionFee: 1, redemptionFee: 0,
-        structuringFee: 2, committedCapital: pv('p-ned-cc', 500), productType: 'closed_re' },
+        expectedReturn: pv('p-ned-return', 8), redemptionRate: pv('p-ned-redeem', 2), mgmtFee: pv('p-ned-mgmt', 1),
+        perfFee: pv('p-ned-perf', 20), hurdleRate: pv('p-ned-hurdle', 7), subscriptionFee: pv('p-ned-sub', 1), redemptionFee: 0,
+        structuringFee: pv('p-ned-struct', 2), committedCapital: pv('p-ned-cc', 500), productType: 'closed_re' },
       { launch: pv('p-pe-launch', 9), baseInflow: 0, inflowGrowth: 0,
-        expectedReturn: -5, redemptionRate: 0, mgmtFee: pv('p-pe-mgmt', 2),
-        perfFee: pv('p-pe-perf', 20), hurdleRate: 8, subscriptionFee: 2, redemptionFee: 0,
+        expectedReturn: pv('p-pe-return', -5), redemptionRate: 0, mgmtFee: pv('p-pe-mgmt', 2),
+        perfFee: pv('p-pe-perf', 20), hurdleRate: pv('p-pe-hurdle', 8), subscriptionFee: pv('p-pe-sub', 2), redemptionFee: 0,
         structuringFee: pv('p-pe-struct', 3), committedCapital: pv('p-pe-cc', 300), productType: 'pe' },
       { launch: pv('p-bpif-launch', 12), baseInflow: pv('p-bpif-inflow', 50), inflowGrowth: pv('p-bpif-growth', 5),
         expectedReturn: pv('p-bpif-return', 14), redemptionRate: pv('p-bpif-redeem', 20), mgmtFee: pv('p-bpif-mgmt', 0.5),
@@ -1148,7 +1158,7 @@ function resetToDefaults() {
     sv(pfx + '-launch', seg.launch);
     if (seg.baseInflow) sv(pfx + '-inflow', seg.baseInflow);
     if (seg.inflowGrowth) sv(pfx + '-growth', seg.inflowGrowth);
-    if (seg.expectedReturn) sv(pfx + '-return', seg.expectedReturn);
+    if (seg.expectedReturn !== undefined) sv(pfx + '-return', seg.expectedReturn);
     if (seg.redemptionRate) sv(pfx + '-redeem', seg.redemptionRate);
     sv(pfx + '-mgmt', seg.mgmtFee);
     if (seg.perfFee) sv(pfx + '-perf', seg.perfFee);
