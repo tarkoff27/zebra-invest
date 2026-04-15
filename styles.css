@@ -263,7 +263,7 @@ body {
 /* VALUATION WATERFALL */
 .val-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
   margin-bottom: 24px;
 }
@@ -289,6 +289,14 @@ body {
   font-size: 11px;
   color: var(--text-secondary);
   margin-top: 4px;
+}
+.val-method.reference {
+  border-style: dashed;
+  opacity: 0.7;
+}
+.val-method.reference .val-name::after {
+  content: ' (справочно)';
+  font-style: italic;
 }
 
 /* EQUITY BRIDGE */
@@ -759,11 +767,33 @@ body {
 }
 .btn-cancel:hover { border-color: var(--text-secondary); }
 
+/* EXPORT BUTTONS */
+.btn-export {
+  background: transparent;
+  color: var(--blue);
+  border-color: var(--blue) !important;
+  font-size: 12px;
+  padding: 6px 14px;
+}
+.btn-export:hover { background: var(--blue); color: #000; }
+
+/* PRINT */
+@media print {
+  .header, .hero, .params-panel, .params-overlay, .nav-tabs, .warnings-panel, .footer { display: none !important; }
+  .tab-panel { display: block !important; page-break-inside: avoid; }
+  .main { padding: 0; }
+  body { background: #fff; color: #000; }
+  .section { border-color: #ccc; background: #fff; }
+  .kpi-card { border-color: #ccc; background: #f9f9f9; }
+  .data-table th, .data-table td { border-color: #ccc; color: #000; }
+}
+
 /* RESPONSIVE */
 @media (max-width: 1200px) {
   .kpi-strip { grid-template-columns: repeat(3, 1fr); }
   .chart-grid { grid-template-columns: 1fr; }
   .val-grid { grid-template-columns: repeat(2, 1fr); }
+  .nav-tabs { flex-wrap: wrap; }
   .investor-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 768px) {

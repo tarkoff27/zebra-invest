@@ -36,12 +36,14 @@
     </div>
 
     <div class="params-section">
-      <div class="params-section-title">AUM: ИДУ</div>
+      <div class="params-section-title">AUM: ИДУ (bottom-up)</div>
       <div class="param-row"><label>Месяц запуска</label><input type="number" id="p-idu-launch" value="1"><span class="param-unit">M#</span></div>
-      <div class="param-row"><label>Базовый приток</label><input type="text" id="p-idu-inflow" value="30"><span class="param-unit">М/мес</span></div>
-      <div class="param-row"><label>Рост притока</label><input type="text" id="p-idu-growth" value="3"><span class="param-unit">%/мес</span></div>
+      <div class="param-row"><label>Нов. клиентов/мес</label><input type="number" id="p-idu-clients" value="5"><span class="param-unit">чел.</span></div>
+      <div class="param-row"><label>Рост клиентов</label><input type="text" id="p-idu-growth" value="3"><span class="param-unit">%/мес</span></div>
+      <div class="param-row"><label>Ср. чек</label><input type="text" id="p-idu-ticket" value="6 000 000"><span class="param-unit">RUB</span></div>
+      <div class="param-row"><label>Отток клиентов</label><input type="text" id="p-idu-churn" value="1"><span class="param-unit">%/мес</span></div>
+      <div class="param-row"><label>Top-up rate</label><input type="text" id="p-idu-topup" value="0.5"><span class="param-unit">%/мес</span></div>
       <div class="param-row"><label>Ожид. доходность</label><input type="text" id="p-idu-return" value="12"><span class="param-unit">% г.</span></div>
-      <div class="param-row"><label>Ставка изъятий</label><input type="text" id="p-idu-redeem" value="15"><span class="param-unit">% г.</span></div>
       <div class="param-row"><label>Упр. вознагр.</label><input type="text" id="p-idu-mgmt" value="1.5"><span class="param-unit">% г.</span></div>
       <div class="param-row"><label>Perf. fee</label><input type="text" id="p-idu-perf" value="20"><span class="param-unit">%</span></div>
       <div class="param-row"><label>Hurdle rate</label><input type="text" id="p-idu-hurdle" value="8"><span class="param-unit">% г.</span></div>
@@ -52,7 +54,6 @@
       <div class="param-row"><label>Месяц запуска</label><input type="number" id="p-zpif-launch" value="1"><span class="param-unit">M#</span></div>
       <div class="param-row"><label>Committed Capital</label><input type="text" id="p-zpif-cc" value="2 000"><span class="param-unit">М RUB</span></div>
       <div class="param-row"><label>Ожид. доходность</label><input type="text" id="p-zpif-return" value="10"><span class="param-unit">% г.</span></div>
-      <div class="param-row"><label>Ставка изъятий</label><input type="text" id="p-zpif-redeem" value="5"><span class="param-unit">% г.</span></div>
       <div class="param-row"><label>Упр. вознагр.</label><input type="text" id="p-zpif-mgmt" value="1.5"><span class="param-unit">% г.</span></div>
       <div class="param-row"><label>Perf. fee</label><input type="text" id="p-zpif-perf" value="20"><span class="param-unit">%</span></div>
       <div class="param-row"><label>Hurdle rate</label><input type="text" id="p-zpif-hurdle" value="8"><span class="param-unit">% г.</span></div>
@@ -65,7 +66,6 @@
       <div class="param-row"><label>Месяц запуска</label><input type="number" id="p-ned-launch" value="6"><span class="param-unit">M#</span></div>
       <div class="param-row"><label>Committed Capital</label><input type="text" id="p-ned-cc" value="500"><span class="param-unit">М RUB</span></div>
       <div class="param-row"><label>Ожид. доходность</label><input type="text" id="p-ned-return" value="8"><span class="param-unit">% г.</span></div>
-      <div class="param-row"><label>Ставка изъятий</label><input type="text" id="p-ned-redeem" value="2"><span class="param-unit">% г.</span></div>
       <div class="param-row"><label>Упр. вознагр.</label><input type="text" id="p-ned-mgmt" value="1"><span class="param-unit">% г.</span></div>
       <div class="param-row"><label>Perf. fee</label><input type="text" id="p-ned-perf" value="20"><span class="param-unit">%</span></div>
       <div class="param-row"><label>Hurdle rate</label><input type="text" id="p-ned-hurdle" value="7"><span class="param-unit">% г.</span></div>
@@ -86,22 +86,26 @@
     </div>
 
     <div class="params-section">
-      <div class="params-section-title">AUM: БПИФ</div>
+      <div class="params-section-title">AUM: БПИФ (bottom-up)</div>
       <div class="param-row"><label>Месяц запуска</label><input type="number" id="p-bpif-launch" value="12"><span class="param-unit">M#</span></div>
-      <div class="param-row"><label>Базовый приток</label><input type="text" id="p-bpif-inflow" value="50"><span class="param-unit">М/мес</span></div>
-      <div class="param-row"><label>Рост притока</label><input type="text" id="p-bpif-growth" value="5"><span class="param-unit">%/мес</span></div>
+      <div class="param-row"><label>Нов. клиентов/мес</label><input type="number" id="p-bpif-clients" value="50"><span class="param-unit">чел.</span></div>
+      <div class="param-row"><label>Рост клиентов</label><input type="text" id="p-bpif-growth" value="5"><span class="param-unit">%/мес</span></div>
+      <div class="param-row"><label>Ср. чек</label><input type="text" id="p-bpif-ticket" value="500 000"><span class="param-unit">RUB</span></div>
+      <div class="param-row"><label>Отток клиентов</label><input type="text" id="p-bpif-churn" value="2"><span class="param-unit">%/мес</span></div>
+      <div class="param-row"><label>Top-up rate</label><input type="text" id="p-bpif-topup" value="0.3"><span class="param-unit">%/мес</span></div>
       <div class="param-row"><label>Ожид. доходность</label><input type="text" id="p-bpif-return" value="14"><span class="param-unit">% г.</span></div>
-      <div class="param-row"><label>Ставка изъятий</label><input type="text" id="p-bpif-redeem" value="20"><span class="param-unit">% г.</span></div>
       <div class="param-row"><label>Упр. вознагр.</label><input type="text" id="p-bpif-mgmt" value="0.5"><span class="param-unit">% г.</span></div>
     </div>
 
     <div class="params-section">
-      <div class="params-section-title">AUM: ОПИФ</div>
+      <div class="params-section-title">AUM: ОПИФ (bottom-up)</div>
       <div class="param-row"><label>Месяц запуска</label><input type="number" id="p-opif-launch" value="18"><span class="param-unit">M#</span></div>
-      <div class="param-row"><label>Базовый приток</label><input type="text" id="p-opif-inflow" value="20"><span class="param-unit">М/мес</span></div>
-      <div class="param-row"><label>Рост притока</label><input type="text" id="p-opif-growth" value="4"><span class="param-unit">%/мес</span></div>
+      <div class="param-row"><label>Нов. клиентов/мес</label><input type="number" id="p-opif-clients" value="20"><span class="param-unit">чел.</span></div>
+      <div class="param-row"><label>Рост клиентов</label><input type="text" id="p-opif-growth" value="4"><span class="param-unit">%/мес</span></div>
+      <div class="param-row"><label>Ср. чек</label><input type="text" id="p-opif-ticket" value="1 000 000"><span class="param-unit">RUB</span></div>
+      <div class="param-row"><label>Отток клиентов</label><input type="text" id="p-opif-churn" value="2"><span class="param-unit">%/мес</span></div>
+      <div class="param-row"><label>Top-up rate</label><input type="text" id="p-opif-topup" value="0.3"><span class="param-unit">%/мес</span></div>
       <div class="param-row"><label>Ожид. доходность</label><input type="text" id="p-opif-return" value="11"><span class="param-unit">% г.</span></div>
-      <div class="param-row"><label>Ставка изъятий</label><input type="text" id="p-opif-redeem" value="25"><span class="param-unit">% г.</span></div>
       <div class="param-row"><label>Упр. вознагр.</label><input type="text" id="p-opif-mgmt" value="1"><span class="param-unit">% г.</span></div>
     </div>
 
@@ -137,6 +141,15 @@
       <div class="param-note">Risk-Free Rate: рекомендуется обновлять в соответствии с текущей ключевой ставкой ЦБ РФ.</div>
     </div>
 
+    <div class="params-section">
+      <div class="params-section-title">Инвестор: Waterfall</div>
+      <div class="param-row"><label>Transaction Costs</label><input type="text" id="p-txn-costs" value="2"><span class="param-unit">%</span></div>
+      <div class="param-row"><label>Option Pool</label><input type="text" id="p-option-pool" value="10"><span class="param-unit">%</span></div>
+      <div class="param-row"><label>Liquidation Pref</label><input type="text" id="p-liq-pref" value="1.0"><span class="param-unit">x</span></div>
+      <div class="param-row"><label>Follow-on Dilution</label><input type="text" id="p-followon" value="0"><span class="param-unit">%</span></div>
+      <div class="param-row"><label>Dividend Payout</label><input type="text" id="p-div-payout" value="0"><span class="param-unit">%</span></div>
+    </div>
+
   </div>
   <div class="params-actions">
     <button class="btn-reset" onclick="resetToDefaults()">Сброс по умолчанию</button>
@@ -170,6 +183,8 @@
   <div class="hero-actions">
     <button class="scenario-btn params-btn" onclick="toggleParams()">Параметры</button>
     <button class="scenario-btn btn-reset" onclick="resetToDefaults()">Сброс</button>
+    <button class="scenario-btn btn-export" id="btn-export-csv" onclick="exportCSV()">CSV</button>
+    <button class="scenario-btn btn-export" id="btn-export-pdf" onclick="exportPDF()">PDF</button>
   </div>
 </section>
 
@@ -192,6 +207,10 @@
   <button class="nav-tab" data-tab="tab-valuation">Оценка</button>
   <button class="nav-tab" data-tab="tab-investor">Инвестор</button>
   <button class="nav-tab" data-tab="tab-checks">Проверки</button>
+  <button class="nav-tab" data-tab="tab-sensitivity">Чувствительность</button>
+  <button class="nav-tab" data-tab="tab-comparison">Сценарии</button>
+  <button class="nav-tab" data-tab="tab-audit">Аудит</button>
+  <button class="nav-tab" data-tab="tab-assumptions">Допущения</button>
   <button class="nav-tab" data-tab="tab-methodology">Методология</button>
 </div>
 
@@ -214,7 +233,7 @@
     </div>
     <div class="chart-grid">
       <div class="chart-box"><div class="chart-title">Доля по сегментам (M36)</div><canvas id="chart-aum-pie"></canvas></div>
-      <div class="chart-box"><div class="chart-title">Рост AUM по годам</div><canvas id="chart-aum-yearly"></canvas></div>
+      <div class="chart-box"><div class="chart-title">Клиентская база</div><canvas id="chart-clients"></canvas></div>
     </div>
   </div>
 </div>
@@ -241,7 +260,7 @@
       <div class="section-badge">Постоянные + Переменные</div>
     </div>
     <div class="chart-grid">
-      <div class="chart-box"><div class="chart-title">Расходы по месяцам (млн RUB)</div><canvas id="chart-costs-monthly"></canvas></div>
+      <div class="chart-box"><div class="chart-title">Расходы по 9 драйверам (млн RUB)</div><canvas id="chart-costs-drivers"></canvas></div>
       <div class="chart-box"><div class="chart-title">Постоянные vs Переменные</div><canvas id="chart-costs-split"></canvas></div>
     </div>
   </div>
@@ -250,8 +269,7 @@
       <div class="section-title">Численность персонала</div>
     </div>
     <div class="chart-grid">
-      <div class="chart-box"><div class="chart-title">Штат (чел.)</div><canvas id="chart-headcount"></canvas></div>
-      <div class="chart-box"><div class="chart-title">Расходы на сотрудника (RUB/мес)</div><canvas id="chart-cost-per-head"></canvas></div>
+      <div class="chart-box"><div class="chart-title">Штат по отделам (чел.)</div><canvas id="chart-headcount"></canvas></div>
     </div>
   </div>
 </div>
@@ -307,7 +325,7 @@
   <div class="section" id="valuation">
     <div class="section-header">
       <div class="section-title">Оценка стоимости компании</div>
-      <div class="section-badge">4 метода</div>
+      <div class="section-badge">6 методов</div>
     </div>
     <div class="val-grid" id="val-methods"></div>
     <div id="equity-bridge"></div>
@@ -322,6 +340,13 @@
       <div class="section-badge">Exit — Год 3</div>
     </div>
     <div class="investor-grid" id="investor-metrics"></div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Investor Waterfall</div>
+      <div class="section-badge">Dilution + Liq Pref</div>
+    </div>
+    <div id="investor-waterfall"></div>
   </div>
   <div class="section">
     <div class="section-header">
@@ -353,6 +378,50 @@
   </div>
 </div>
 
+<!-- TAB: SENSITIVITY -->
+<div class="tab-panel" id="tab-sensitivity">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Анализ чувствительности</div>
+      <div class="section-badge">4 таблицы</div>
+    </div>
+    <div id="sensitivity-tables"><p style="color:var(--text-muted)">Переключитесь на эту вкладку для загрузки таблиц.</p></div>
+  </div>
+</div>
+
+<!-- TAB: SCENARIO COMPARISON -->
+<div class="tab-panel" id="tab-comparison">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Сравнение сценариев</div>
+      <div class="section-badge">Bear / Base / Bull</div>
+    </div>
+    <div id="scenario-comparison"><p style="color:var(--text-muted)">Переключитесь на эту вкладку для загрузки сравнения.</p></div>
+  </div>
+</div>
+
+<!-- TAB: AUDIT TRAIL -->
+<div class="tab-panel" id="tab-audit">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Аудит-трейл изменений</div>
+      <div class="section-badge">Параметры &rarr; &Delta;EV</div>
+    </div>
+    <div id="audit-log"><p style="color:var(--text-muted)">Изменения параметров будут отображаться здесь.</p></div>
+  </div>
+</div>
+
+<!-- TAB: ASSUMPTIONS -->
+<div class="tab-panel" id="tab-assumptions">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Ключевые допущения</div>
+      <div class="section-badge">Источник / Формула / Ответственный</div>
+    </div>
+    <div id="assumptions-table"></div>
+  </div>
+</div>
+
 <!-- TAB: METHODOLOGY -->
 <div class="tab-panel" id="tab-methodology">
   <div class="section methodology-section">
@@ -360,13 +429,15 @@
       <div class="section-title">Методология и формулы</div>
     </div>
 
-    <h3>1. AUM (Активы под управлением)</h3>
+    <h3>1. AUM (Активы под управлением) — Bottom-Up</h3>
     <div class="formula-block">
       <strong>Открытые фонды (ИДУ, БПИФ, ОПИФ):</strong><br>
-      AUM<sub>t</sub> = AUM<sub>t-1</sub> + Inflow<sub>t</sub> + Return<sub>t</sub> - Redemption<sub>t</sub><br>
-      Inflow<sub>t</sub> = BaseInflow &times; (1 + growthRate)<sup>t</sup> &times; Seasonality<sub>t mod 12</sub><br>
-      Return<sub>t</sub> = AUM<sub>t-1</sub> &times; (expectedReturn / 12)<br>
-      Redemption<sub>t</sub> = AUM<sub>t-1</sub> &times; (redemptionRate / 12)
+      NewClients<sub>t</sub> = Base &times; (1 + growth)<sup>t</sup> &times; Seasonality<sub>t mod 12</sub><br>
+      ChurnClients<sub>t</sub> = Clients<sub>t-1</sub> &times; churnRate<br>
+      Clients<sub>t</sub> = Clients<sub>t-1</sub> + NewClients<sub>t</sub> - ChurnClients<sub>t</sub><br>
+      Inflow<sub>t</sub> = NewClients<sub>t</sub> &times; AvgTicket + Clients<sub>t-1</sub> &times; AvgTicket &times; topUpRate<br>
+      Outflow<sub>t</sub> = ChurnClients<sub>t</sub> &times; (AUM<sub>t-1</sub> / Clients<sub>t-1</sub>)<br>
+      AUM<sub>t</sub> = AUM<sub>t-1</sub> + Inflow<sub>t</sub> + Return<sub>t</sub> - Outflow<sub>t</sub>
     </div>
     <div class="formula-block">
       <strong>Закрытые фонды (ЗПИФ):</strong><br>
@@ -427,21 +498,30 @@
       TV = FCF<sub>N</sub> &times; (1+g) / (WACC - g)
     </div>
     <div class="formula-block">
+      <strong>Precedent Transactions:</strong> EV = AUM<sub>YN</sub> &times; Precedent EV/AUM Multiple<br>
+      <strong>Public Comps:</strong> EV = Revenue<sub>YN</sub> &times; Comps EV/Revenue Multiple<br>
+      <em>* Оба метода справочные, не входят в средневзвешенную</em>
+    </div>
+    <div class="formula-block">
       <strong>WACC (CAPM):</strong> Ke = Rf + &beta; &times; ERP + CRP<br>
-      <em>Rf = ключевая ставка ЦБ (по умолчанию 15%), &beta; = 1.0, ERP = 7%, CRP = 5%</em>
+      <em>Rf = ключевая ставка ЦБ (по умолчанию 15%), &beta; = 1.2, ERP = 7%, CRP = 5%</em>
     </div>
     <div class="formula-block">
       <strong>Blended EV</strong> = w<sub>AUM</sub> &times; EV<sub>AUM</sub> + w<sub>Rev</sub> &times; EV<sub>Rev</sub> + w<sub>EBITDA</sub> &times; EV<sub>EBITDA</sub> + w<sub>DCF</sub> &times; EV<sub>DCF</sub><br>
       Веса по умолчанию: 15% / 25% / 25% / 35%
     </div>
 
-    <h3>8. Инвестор</h3>
+    <h3>8. Инвестор (Waterfall)</h3>
     <div class="formula-block">
-      Net Debt = -Cash<sub>M36</sub> (долга нет)<br>
+      Net Debt = -Cash<sub>MN</sub> (долга нет)<br>
       Equity Value = EV<sub>blended</sub> - Net Debt = EV + Cash<br>
-      Exit Value = Equity Value &times; Investor Share<br>
-      MOIC = Exit Value / Invested Capital<br>
-      IRR: решается методом Ньютона-Рафсона по NPV(r) = 0 с реальными сроками траншей
+      Post-txn = Equity Value &times; (1 - transactionCosts%)<br>
+      Effective Ownership = InvestorShare &times; (1 - optionPool) &times; (1 - followOnDilution)<br>
+      Liq Pref = min(EV, Invested &times; liqPrefMultiple)<br>
+      Exit Value = max(Liq Pref, Post-txn &times; Effective Ownership)<br>
+      Total Proceeds = Exit Value + &Sigma;Dividends<br>
+      MOIC = Total Proceeds / Invested Capital<br>
+      IRR: Newton-Raphson по NPV(r) = 0, включая дивиденды
     </div>
 
     <h3>9. Регуляторный капитал</h3>
