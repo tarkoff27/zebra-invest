@@ -597,23 +597,28 @@ function calcChecks(bs, segmentAUM, cf, pnl, params) {
 // 12. Validation — produces warnings array
 function validateModel(model) {
   var warnings = [];
+  if (!model) return warnings;
 
   // Balance sheet
-  for (var m = 0; m < N; m++) {
-    if (Math.abs(model.balanceSheet.balanceCheck[m]) > 1) {
-      warnings.push({ level: 'error', msg: '\u0411\u0430\u043b\u0430\u043d\u0441 \u043d\u0435 \u0441\u0445\u043e\u0434\u0438\u0442\u0441\u044f \u0432 \u043c\u0435\u0441\u044f\u0446\u0435 ' + (m + 1) });
-      break;
+  if (model.balanceSheet && model.balanceSheet.balanceCheck) {
+    for (var m = 0; m < N; m++) {
+      if (Math.abs(model.balanceSheet.balanceCheck[m]) > 1) {
+        warnings.push({ level: 'error', msg: '\u0411\u0430\u043b\u0430\u043d\u0441 \u043d\u0435 \u0441\u0445\u043e\u0434\u0438\u0442\u0441\u044f \u0432 \u043c\u0435\u0441\u044f\u0446\u0435 ' + (m + 1) });
+        break;
+      }
     }
   }
 
   // Required capital
-  var reqCap = calculateRequiredCapital(model.totalAUM[N - 1]);
-  if (model.balanceSheet.totalEquity[N - 1] < reqCap) {
-    warnings.push({ level: 'error', msg: '\u041a\u0430\u043f\u0438\u0442\u0430\u043b (' + fmtM(model.balanceSheet.totalEquity[N - 1]) + ') \u043d\u0438\u0436\u0435 \u0442\u0440\u0435\u0431\u0443\u0435\u043c\u043e\u0433\u043e (' + fmtM(reqCap) + ')' });
+  if (model.totalAUM && model.balanceSheet && model.balanceSheet.totalEquity) {
+    var reqCap = calculateRequiredCapital(model.totalAUM[N - 1]);
+    if (model.balanceSheet.totalEquity[N - 1] < reqCap) {
+      warnings.push({ level: 'error', msg: '\u041a\u0430\u043f\u0438\u0442\u0430\u043b (' + fmtM(model.balanceSheet.totalEquity[N - 1]) + ') \u043d\u0438\u0436\u0435 \u0442\u0440\u0435\u0431\u0443\u0435\u043c\u043e\u0433\u043e (' + fmtM(reqCap) + ')' });
+    }
   }
 
   // Investor ownership check
-  if (model.valuation.investorShare <= 0) {
+  if (model.valuation && model.valuation.investorShare <= 0) {
     warnings.push({ level: 'warn', msg: '\u0414\u043e\u043b\u044f \u0438\u043d\u0432\u0435\u0441\u0442\u043e\u0440\u0430 = 0%; \u043f\u043e\u043a\u0430\u0437\u0430\u0442\u0435\u043b\u0438 \u0434\u043e\u0445\u043e\u0434\u043d\u043e\u0441\u0442\u0438 \u043d\u0435 \u0438\u043c\u0435\u044e\u0442 \u0441\u043c\u044b\u0441\u043b\u0430' });
   }
 
@@ -624,10 +629,12 @@ function validateModel(model) {
   warnings.push({ level: 'info', msg: 'Risk-free rate \u2014 \u0438\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0438\u043e\u043d\u043d\u044b\u0439 \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440, \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442\u0441\u044f \u0432 DCF.' });
 
   // NaN check
-  var hasNaN = false;
-  ['ebitda', 'netIncome'].forEach(function(k) { model.pnl[k].forEach(function(v) { if (!isFinite(v)) hasNaN = true; }); });
-  model.cashFlow.cashBalance.forEach(function(v) { if (!isFinite(v)) hasNaN = true; });
-  if (hasNaN) warnings.push({ level: 'error', msg: '\u041e\u0431\u043d\u0430\u0440\u0443\u0436\u0435\u043d\u044b NaN/Infinity \u0432 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u0430\u0445' });
+  if (model.pnl && model.cashFlow) {
+    var hasNaN = false;
+    ['ebitda', 'netIncome'].forEach(function(k) { if (model.pnl[k]) model.pnl[k].forEach(function(v) { if (!isFinite(v)) hasNaN = true; }); });
+    if (model.cashFlow.cashBalance) model.cashFlow.cashBalance.forEach(function(v) { if (!isFinite(v)) hasNaN = true; });
+    if (hasNaN) warnings.push({ level: 'error', msg: '\u041e\u0431\u043d\u0430\u0440\u0443\u0436\u0435\u043d\u044b NaN/Infinity \u0432 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u0430\u0445' });
+  }
 
   return warnings;
 }
@@ -746,7 +753,7 @@ function renderWarnings() {
   var panel = document.getElementById('model-warnings');
   if (!panel) return;
   var warnings = MODEL.warnings.filter(function(w) { return w.level !== 'info'; });
-  if (warnings.length === 0) { panel.classList.add('hidden'); return; }
+  if (warnings.length === 0) { panel.classList.add('hidden'); panel.innerHTML = ''; return; }
   panel.classList.remove('hidden');
   panel.innerHTML = '<div class="warnings-title">\u041f\u0440\u0435\u0434\u0443\u043f\u0440\u0435\u0436\u0434\u0435\u043d\u0438\u044f \u043c\u043e\u0434\u0435\u043b\u0438</div>' +
     warnings.map(function(w) {
@@ -1164,6 +1171,10 @@ function resetToDefaults() {
 
 function switchScenario(scenario) {
   currentScenario = scenario;
+  // Update scenario button active states
+  document.querySelectorAll('.scenario-btn[data-scenario]').forEach(function(b) { b.classList.remove('active'); });
+  var activeBtn = document.querySelector('.scenario-btn[data-scenario="' + scenario + '"]');
+  if (activeBtn) activeBtn.classList.add('active');
   var params = readAllInputs();
   // Override valuation params with scenario-specific values
   var sv = CONFIG.scenarioValuation[scenario];
