@@ -1,0 +1,9 @@
+{
+  "name": "zebra-dashboard",
+  "version": "2.0.0",
+  "description": "36-month financial projection dashboard for Zebra Invest",
+  "scripts": {
+    "test": "node tests/model.test.js"
+  },
+  "private": true
+}
